@@ -39,6 +39,7 @@
 ## Testing Requirements
 - Add/update unit tests for every behavior change.
 - Maintain full test coverage in the implemented feature scope.
+- Husky pre-commit hooks must be used to enforce local quality gates before commits.
 - Prioritize tests for:
   - owned-first sorting
   - default level/tier fallback

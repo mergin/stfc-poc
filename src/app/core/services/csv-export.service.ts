@@ -14,7 +14,6 @@ interface CsvFile {
 @Injectable({ providedIn: 'root' })
 export class CsvExportService {
   private readonly inventory = inject(InventoryService);
-  private readonly profilesStorageKey = 'stfc.ship.profiles';
 
   /**
    * Builds all export files required by the functional specification.
@@ -24,7 +23,7 @@ export class CsvExportService {
       (a, b) => a.officerId - b.officerId
     );
     const userShips = Object.values(this.inventory.ownedShips()).sort((a, b) => a.shipId - b.shipId);
-    const profiles = this.readProfiles();
+    const profiles = this.inventory.shipProfiles();
     const profileSlots = profiles.flatMap((profile) =>
       (profile.bridgeOfficerIds ?? [])
         .filter((officerId) => officerId > 0)
@@ -180,23 +179,6 @@ export class CsvExportService {
   private escape(value: unknown): string {
     const text = value === null || value === undefined ? '' : String(value);
     return `"${text.replace(/"/g, '""')}"`;
-  }
-
-  /**
-   * Reads persisted ship profiles while tolerating missing or malformed storage.
-   */
-  private readProfiles(): ShipProfile[] {
-    try {
-      const raw = globalThis.localStorage.getItem(this.profilesStorageKey);
-      if (!raw) {
-        return [];
-      }
-
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? (parsed as ShipProfile[]) : [];
-    } catch {
-      return [];
-    }
   }
 
   /**

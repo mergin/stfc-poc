@@ -2,6 +2,23 @@
   <h1>Build a Ship Profile</h1>
   <p>Choose a ship and assign bridge officers.</p>
 
+  <div class="profile-tools">
+    <label>
+      Profile Name
+      <input
+        type="text"
+        placeholder="My Battleship Crew"
+        [value]="profileName()"
+        (input)="onProfileNameChange($any($event.target).value)"
+      />
+    </label>
+
+    <div class="profile-buttons">
+      <button type="button" (click)="saveProfile()">Save Profile</button>
+      <button type="button" class="ghost" (click)="newProfile()">New Profile</button>
+    </div>
+  </div>
+
   <div class="grid">
     <label>
       Ship
@@ -60,4 +77,28 @@
 
   <p class="power">Computed Power: {{ computedPower() }}</p>
   <p class="hint">* indicates officers owned by the user.</p>
+
+  <section class="saved-profiles" aria-label="Saved ship profiles">
+    <h2>Saved Profiles</h2>
+
+    @if (profiles().length === 0) {
+      <p class="hint">No saved profiles yet.</p>
+    } @else {
+      <ul>
+        @for (profile of profiles(); track profile.id) {
+          <li [class.active]="profile.id === selectedProfileId()">
+            <div>
+              <strong>{{ profile.name }}</strong>
+              <span>{{ profile.id }}</span>
+            </div>
+
+            <div class="profile-buttons">
+              <button type="button" (click)="loadProfile(profile.id)">Load</button>
+              <button type="button" class="ghost" (click)="deleteProfile(profile.id)">Delete</button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
 </section>

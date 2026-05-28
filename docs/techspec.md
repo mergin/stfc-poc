@@ -117,6 +117,7 @@ Must cover:
 
 CI gate:
 - test command with coverage threshold at 100% lines/branches/functions/statements for app code in implemented modules.
+- Husky pre-commit hook must run local verification before allowing a commit.
 
 ## 11. Performance and UX
 - Use track-by strategies on large lists.
