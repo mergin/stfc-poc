@@ -1,0 +1,63 @@
+<section>
+  <h1>Build a Ship Profile</h1>
+  <p>Choose a ship and assign bridge officers.</p>
+
+  <div class="grid">
+    <label>
+      Ship
+      <select [value]="selectedShipId()" (change)="onShipChange($any($event.target).value)">
+        @for (ship of ships; track ship.id) {
+          <option [value]="ship.id">{{ ship.name }} ({{ ship.rarity }})</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Captain
+      <select [value]="captainId()" (change)="onCaptainChange($any($event.target).value)">
+        <option value="0">None</option>
+        @for (officer of officers; track officer.id) {
+          <option [value]="officer.id">
+            @if (isOwnedOfficer(officer.id)) {
+              *
+            }
+            {{ officer.name }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Bridge Slot 2
+      <select [value]="officer1Id()" (change)="onOfficer1Change($any($event.target).value)">
+        <option value="0">None</option>
+        @for (officer of officers; track officer.id) {
+          <option [value]="officer.id">
+            @if (isOwnedOfficer(officer.id)) {
+              *
+            }
+            {{ officer.name }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Bridge Slot 3
+      <select [value]="officer2Id()" (change)="onOfficer2Change($any($event.target).value)">
+        <option value="0">None</option>
+        @for (officer of officers; track officer.id) {
+          <option [value]="officer.id">
+            @if (isOwnedOfficer(officer.id)) {
+              *
+            }
+            {{ officer.name }}
+          </option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <p class="power">Computed Power: {{ computedPower() }}</p>
+  <p class="hint">* indicates officers owned by the user.</p>
+</section>

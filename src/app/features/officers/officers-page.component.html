@@ -1,0 +1,34 @@
+<section>
+  <h1>Officers</h1>
+  <p>Owned officers are highlighted and sorted first.</p>
+
+  <ul class="catalog-list">
+    @for (officer of officers(); track officer.id) {
+      <li class="catalog-item" [class.owned]="isOwned(officer.id)">
+        <label>
+          <input
+            type="checkbox"
+            [checked]="isOwned(officer.id)"
+            (change)="onOwnedChange(officer.id, $any($event.target).checked)"
+          />
+          Owned
+        </label>
+
+        <div class="meta">
+          <strong>{{ officer.name }}</strong>
+          <span>{{ officer.rarity }} | {{ officer.division }} | {{ officer.group }}</span>
+        </div>
+
+        <label>
+          Level
+          <input
+            type="number"
+            min="1"
+            [value]="level(officer.id)"
+            (change)="onLevelChange(officer.id, $any($event.target).value)"
+          />
+        </label>
+      </li>
+    }
+  </ul>
+</section>

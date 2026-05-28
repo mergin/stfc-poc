@@ -1,0 +1,27 @@
+.catalog-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.catalog-item {
+  border: 1px solid #d5dbdd;
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.catalog-item.owned {
+  border-color: #1f5f7a;
+  background: #e8f4fb;
+}
+
+.meta {
+  display: grid;
+  gap: 0.125rem;
+}

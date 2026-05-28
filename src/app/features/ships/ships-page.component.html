@@ -1,0 +1,34 @@
+<section>
+  <h1>Ships</h1>
+  <p>Owned ships are highlighted and sorted first.</p>
+
+  <ul class="catalog-list">
+    @for (ship of ships(); track ship.id) {
+      <li class="catalog-item" [class.owned]="isOwned(ship.id)">
+        <label>
+          <input
+            type="checkbox"
+            [checked]="isOwned(ship.id)"
+            (change)="onOwnedChange(ship.id, $any($event.target).checked)"
+          />
+          Owned
+        </label>
+
+        <div class="meta">
+          <strong>{{ ship.name }}</strong>
+          <span>{{ ship.rarity }} | {{ ship.type }} | Grade {{ ship.grade }} | SY {{ ship.shipyardLevel }}</span>
+        </div>
+
+        <label>
+          Level
+          <input
+            type="number"
+            min="1"
+            [value]="level(ship.id)"
+            (change)="onLevelChange(ship.id, $any($event.target).value)"
+          />
+        </label>
+      </li>
+    }
+  </ul>
+</section>

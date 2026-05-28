@@ -1,0 +1,64 @@
+:host {
+	display: block;
+	min-height: 100dvh;
+	background: linear-gradient(180deg, #f5fbff 0%, #ffffff 60%);
+	color: #102a36;
+}
+
+.app-shell {
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 1.5rem;
+}
+
+h1 {
+	margin: 0;
+}
+
+.header-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.export-button {
+	background: #1a617d;
+	color: #ffffff;
+	border: 1px solid #1a617d;
+	border-radius: 999px;
+	padding: 0.5rem 1rem;
+	font: inherit;
+	cursor: pointer;
+}
+
+.export-button:hover {
+	background: #154d64;
+	border-color: #154d64;
+}
+
+.tabs {
+	margin-top: 1rem;
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.tabs a {
+	text-decoration: none;
+	color: #1a4456;
+	border: 1px solid #aac7d3;
+	border-radius: 999px;
+	padding: 0.35rem 0.8rem;
+}
+
+.tabs a.active {
+	color: #ffffff;
+	background: #1a617d;
+	border-color: #1a617d;
+}
+
+.view {
+	margin-top: 1.25rem;
+}

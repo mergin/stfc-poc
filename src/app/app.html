@@ -1,0 +1,21 @@
+<main class="app-shell">
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>STFC POC</h1>
+        <p>Track officers and ships, then build ship profiles.</p>
+      </div>
+      <button type="button" class="export-button" (click)="onExportAllCsv()">Export All CSV</button>
+    </div>
+
+    <nav class="tabs" aria-label="Primary navigation">
+      <a routerLink="/officers" routerLinkActive="active">Officers</a>
+      <a routerLink="/ships" routerLinkActive="active">Ships</a>
+      <a routerLink="/build" routerLinkActive="active">Build a Ship Profile</a>
+    </nav>
+  </header>
+
+  <section class="view">
+    <router-outlet />
+  </section>
+</main>
